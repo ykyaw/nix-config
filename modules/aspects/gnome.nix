@@ -41,7 +41,13 @@
       ];
     in
     {
-      home.packages = extensions;
+      home = {
+        packages = extensions;
+        sessionVariables = {
+          NIXOS_OZONE_WL = "1";
+          XCURSOR_SIZE = null;
+        };
+      };
 
       dconf = {
         enable = true;
