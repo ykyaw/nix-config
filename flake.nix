@@ -31,6 +31,7 @@
     };
     # No `follows` on umbriel/noctalia so the noctalia.cachix.org binary cache hits.
     umbriel.url = "github:noctalia-dev/umbriel";
+    noctalia.url = "github:noctalia-dev/noctalia";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
