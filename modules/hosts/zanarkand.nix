@@ -6,6 +6,7 @@
   flake.modules.nixos.zanarkand = { modulesPath, ... }: {
     imports = [
       inputs.self.modules.nixos.workstation
+      inputs.self.modules.nixos.media
     ]
     ++ (with inputs.nixos-hardware.nixosModules; [
       common-pc
