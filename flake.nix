@@ -25,6 +25,8 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # No `follows` on umbriel/noctalia so the noctalia.cachix.org binary cache hits.
+    umbriel.url = "github:noctalia-dev/umbriel";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
