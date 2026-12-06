@@ -10,6 +10,7 @@
     hideMounts = true;
     directories = [
       "/etc/NetworkManager/system-connections"
+      "/var/lib/sbctl"
       "/var/lib/nixos"
       "/var/lib/systemd/coredump"
       "/var/lib/systemd/timers"
@@ -19,7 +20,14 @@
   };
 
   boot.loader = {
-    systemd-boot.enable = true;
+    limine = {
+      enable = true;
+      secureBoot = {
+        enable = true;
+        autoGenerateKeys = true;
+        autoEnrollKeys.enable = true;
+      };
+    };
     efi.canTouchEfiVariables = true;
   };
 
