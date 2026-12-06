@@ -64,7 +64,6 @@
       hashedPasswordFile = "/persist/password";
       packages = with pkgs; [
         neovim
-        vscodium
       ];
     };
   };
