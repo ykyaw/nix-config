@@ -62,9 +62,6 @@
       isNormalUser = true;
       extraGroups = [ "wheel" ];
       hashedPasswordFile = "/persist/password";
-      packages = with pkgs; [
-        neovim
-      ];
     };
   };
 
