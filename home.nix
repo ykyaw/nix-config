@@ -24,7 +24,10 @@
   };
 
   programs = {
-    claude-code.enable = true;
+    claude-code = {
+      enable = true;
+      enableMcpIntegration = true;
+    };
     fish = {
       enable = true;
       interactiveShellInit = ''
@@ -67,6 +70,15 @@
       };
     };
     home-manager.enable = true;
+    mcp = {
+      enable = true;
+      servers = {
+        nixos = {
+          command = lib.getExe pkgs.mcp-nixos;
+          type = "stdio";
+        };
+      };
+    };
     neovim = {
       enable = true;
       defaultEditor = true;
@@ -84,6 +96,7 @@
       profiles.default = {
         enableUpdateCheck = false;
         enableExtensionUpdateCheck = false;
+        enableMcpIntegration = true;
         extensions = with pkgs.vscode-extensions; [
           anthropic.claude-code
           dart-code.dart-code
