@@ -16,25 +16,31 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, impermanence }:
-  let
-    system = "x86_64-linux"; 
-    pkgs = nixpkgs.legacyPackages.${system};
-  in
-  {
-    nixosConfigurations.zanarkand = nixpkgs.lib.nixosSystem {
-      modules = [
-        home-manager.nixosModules.home-manager
-        impermanence.nixosModules.impermanence
-        ./configuration.nix
-      ];
-    };
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      impermanence,
+    }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in
+    {
+      nixosConfigurations.zanarkand = nixpkgs.lib.nixosSystem {
+        modules = [
+          home-manager.nixosModules.home-manager
+          impermanence.nixosModules.impermanence
+          ./configuration.nix
+        ];
+      };
 
-    devShells.${system}.default = pkgs.mkShellNoCC {
-      packages = with pkgs; [
-        nixd
-        nixfmt
-      ];
+      devShells.${system}.default = pkgs.mkShellNoCC {
+        packages = with pkgs; [
+          nixd
+          nixfmt
+        ];
+      };
     };
-  };
 }
