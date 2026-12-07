@@ -8,6 +8,7 @@
       unfree
       sops
       ssh
+      zram
     ];
 
     home-manager.sharedModules = with config.flake.modules.homeManager; [
