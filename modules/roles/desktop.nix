@@ -15,6 +15,7 @@
       apps
       ghostty
       direnv
+      gnome
       themes
       vscodium
     ];
