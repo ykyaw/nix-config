@@ -18,36 +18,12 @@
         home-manager.follows = "home-manager";
       };
     };
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+    import-tree.url = "github:denful/import-tree";
   };
 
-  outputs =
-    inputs@{
-      nixpkgs,
-      home-manager,
-      impermanence,
-      ...
-    }:
-    let
-      system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
-    in
-    {
-      nixosConfigurations.zanarkand = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit inputs; };
-        modules = [
-          home-manager.nixosModules.home-manager
-          impermanence.nixosModules.impermanence
-          ./configuration.nix
-        ];
-      };
-
-      devShells.${system}.default = pkgs.mkShellNoCC {
-        packages = with pkgs; [
-          nixd
-          nixfmt
-          sbctl
-        ];
-      };
-    };
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }
