@@ -6,6 +6,7 @@
       nix
       sudo
       unfree
+      ssh
     ];
 
     home-manager.sharedModules = with config.flake.modules.homeManager; [
