@@ -6,6 +6,7 @@
       nix
       sudo
       unfree
+      sops
       ssh
     ];
 
@@ -15,6 +16,7 @@
       home-manager
       neovim
       shell
+      sops
     ];
   };
 }
