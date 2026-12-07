@@ -18,6 +18,7 @@
       neovim
       shell
       sops
+      nix-index
     ];
   };
 }
