@@ -23,7 +23,16 @@
           "sd_mod"
         ];
         kernelModules = [ ];
-        luks.devices.root.device = "/dev/disk/by-label/CRYPTROOT";
+        luks.devices = {
+          root = {
+            device = "/dev/disk/by-label/CRYPTROOT";
+            allowDiscards = true;
+          };
+          data = {
+            device = "/dev/disk/by-label/CRYPTDATA";
+            allowDiscards = true;
+          };
+        };
       };
       kernelModules = [ "kvm-amd" ];
       extraModulePackages = [ ];
@@ -44,7 +53,7 @@
         ];
       };
       "/home" = {
-        device = "/dev/disk/by-label/ROOT";
+        device = "/dev/mapper/root";
         fsType = "btrfs";
         options = [
           "subvol=home"
@@ -53,7 +62,7 @@
         ];
       };
       "/nix" = {
-        device = "/dev/disk/by-label/ROOT";
+        device = "/dev/mapper/root";
         fsType = "btrfs";
         options = [
           "subvol=nix"
@@ -62,7 +71,7 @@
         ];
       };
       "/persist" = {
-        device = "/dev/disk/by-label/ROOT";
+        device = "/dev/mapper/root";
         fsType = "btrfs";
         options = [
           "subvol=persist"
@@ -70,6 +79,15 @@
           "compress=zstd:1"
         ];
         neededForBoot = true;
+      };
+      "/data" = {
+        device = "/dev/mapper/data";
+        fsType = "ext4";
+        options = [
+          "nofail"
+          "noatime"
+          "x-systemd.device-timeout=10s"
+        ];
       };
     };
 
