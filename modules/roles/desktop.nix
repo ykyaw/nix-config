@@ -13,6 +13,7 @@
       ai
       apps
       ghostty
+      direnv
       themes
       vscodium
     ];

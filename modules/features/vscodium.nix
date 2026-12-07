@@ -21,6 +21,7 @@
           graphql.vscode-graphql-syntax
           jdinhlife.gruvbox
           jnoortheen.nix-ide
+          mkhl.direnv
           pkief.material-icon-theme
           stkb.rewrap
           streetsidesoftware.code-spell-checker
