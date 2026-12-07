@@ -6,6 +6,7 @@
       fonts
       gnome
       networking
+      plymouth
       themes
     ];
 
