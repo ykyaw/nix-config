@@ -13,6 +13,7 @@
       thatoe
 
       # Features
+      arr
       boot
       gaming
       impermanence
