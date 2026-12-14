@@ -1,0 +1,60 @@
+- Watch:
+    - Jellyfin:
+        href: http://zanarkand.lan:8096
+        icon: jellyfin.svg
+        widget:
+          type: jellyfin
+          url: http://host.docker.internal:8096
+          key: "{{HOMEPAGE_VAR_JELLYFIN_API_KEY}}"
+          version: 2
+          enableBlocks: true
+    - Seerr:
+        href: http://zanarkand.lan:5055
+        icon: jellyseerr.svg
+        widget:
+          type: seerr
+          url: http://seerr:5055
+          key: "{{HOMEPAGE_VAR_SEERR_API_KEY}}"
+
+- Library:
+    - Radarr:
+        href: http://zanarkand.lan:7878
+        icon: radarr.svg
+        widget:
+          type: radarr
+          url: http://gluetun:7878
+          key: "{{HOMEPAGE_VAR_RADARR_API_KEY}}"
+          enableQueue: true
+    - Sonarr:
+        href: http://zanarkand.lan:8989
+        icon: sonarr.svg
+        widget:
+          type: sonarr
+          url: http://gluetun:8989
+          key: "{{HOMEPAGE_VAR_SONARR_API_KEY}}"
+          enableQueue: true
+    - Bazarr:
+        href: http://zanarkand.lan:6767
+        icon: bazarr.svg
+        widget:
+          type: bazarr
+          url: http://gluetun:6767
+          key: "{{HOMEPAGE_VAR_BAZARR_API_KEY}}"
+
+- Downloads:
+    - qBittorrent:
+        href: http://zanarkand.lan:8080
+        icon: qbittorrent.svg
+        widget:
+          type: qbittorrent
+          url: http://gluetun:8080
+          username: admin
+          password: "{{HOMEPAGE_VAR_QBITTORRENT_PASSWORD}}"
+          enableLeechProgress: true
+    - Prowlarr:
+        href: http://zanarkand.lan:9696
+        icon: prowlarr.svg
+        widget:
+          type: prowlarr
+          url: http://gluetun:9696
+          key: "{{HOMEPAGE_VAR_PROWLARR_API_KEY}}"

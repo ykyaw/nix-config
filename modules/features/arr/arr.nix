@@ -26,6 +26,10 @@
           "arr/sonarr_api_key" = { };
           "arr/radarr_api_key" = { };
           "arr/prowlarr_api_key" = { };
+          "arr/jellyfin_api_key" = { };
+          "arr/seerr_api_key" = { };
+          "arr/bazarr_api_key" = { };
+          "arr/qbittorrent_password" = { };
         };
         templates."arr.env" = {
           reloadUnits = [ "arr.service" ];
@@ -40,6 +44,11 @@
             SONARR_API_KEY=${secret "sonarr_api_key"}
             RADARR_API_KEY=${secret "radarr_api_key"}
             PROWLARR_API_KEY=${secret "prowlarr_api_key"}
+            JELLYFIN_API_KEY=${secret "jellyfin_api_key"}
+            SEERR_API_KEY=${secret "seerr_api_key"}
+            BAZARR_API_KEY=${secret "bazarr_api_key"}
+            QBITTORRENT_PASSWORD=${secret "qbittorrent_password"}
+            HOMEPAGE_SERVICES=${./homepage-services.yaml}
           '';
         };
       };
@@ -55,11 +64,6 @@
         wants = [ "network-online.target" ];
         unitConfig.RequiresMountsFor = [ "/data" ];
         reloadIfChanged = true;
-        restartTriggers = [ ];
-        reloadTriggers = [
-          ./compose.yaml
-          ./recyclarr.yaml
-        ];
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;

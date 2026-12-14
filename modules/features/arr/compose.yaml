@@ -160,14 +160,24 @@ services:
   homepage:
     image: ghcr.io/gethomepage/homepage:latest
     container_name: homepage
+    extra_hosts:
+      - host.docker.internal:host-gateway
     ports:
       - 3000:3000
     environment:
-      - HOMEPAGE_ALLOWED_HOSTS=localhost:3000,192.168.1.166:3000,zanarkand.lan:3000
+      - HOMEPAGE_ALLOWED_HOSTS=localhost:3000,zanarkand.lan:3000
       - PUID=${PUID}
       - PGID=${PGID}
+      - HOMEPAGE_VAR_JELLYFIN_API_KEY=${JELLYFIN_API_KEY}
+      - HOMEPAGE_VAR_SEERR_API_KEY=${SEERR_API_KEY}
+      - HOMEPAGE_VAR_RADARR_API_KEY=${RADARR_API_KEY}
+      - HOMEPAGE_VAR_SONARR_API_KEY=${SONARR_API_KEY}
+      - HOMEPAGE_VAR_BAZARR_API_KEY=${BAZARR_API_KEY}
+      - HOMEPAGE_VAR_PROWLARR_API_KEY=${PROWLARR_API_KEY}
+      - HOMEPAGE_VAR_QBITTORRENT_PASSWORD=${QBITTORRENT_PASSWORD}
     volumes:
       - ./config/homepage:/app/config
+      - ${HOMEPAGE_SERVICES}:/app/config/services.yaml:ro
     restart: unless-stopped
 
   jellyfin:
