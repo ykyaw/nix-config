@@ -73,7 +73,7 @@
     in
     {
       systemd.user.services.fix-steam-icons = {
-        Unit.Description = "Fix Steam game shortcuts for GNOME and remove uninstalled ones";
+        Unit.Description = "Fix Steam game shortcuts and remove uninstalled ones";
         Service = {
           Type = "oneshot";
           ExecStart = "${fixSteamIcons}/bin/fix-steam-icons";

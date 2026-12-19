@@ -4,7 +4,7 @@
       audio
       firefox
       fonts
-      gnome
+      umbriel
       networking
       plymouth
       themes
@@ -15,7 +15,7 @@
       apps
       ghostty
       direnv
-      gnome
+      umbriel
       themes
       vscodium
     ];

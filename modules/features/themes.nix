@@ -4,6 +4,11 @@
   };
 
   flake.modules.homeManager.themes = { pkgs, ... }: {
+    dconf.settings = {
+      "org/gnome/desktop/interface".color-scheme = "prefer-dark";
+      "org/gtk/gtk4/settings/file-chooser".show-hidden = true;
+    };
+
     gtk = {
       enable = true;
       theme = {
